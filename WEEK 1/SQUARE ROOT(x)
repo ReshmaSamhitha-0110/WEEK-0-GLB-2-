@@ -1,0 +1,11 @@
+public class SquareRootRecursion {
+static int sqrt(int x, int i) {
+if ((i + 1) * (i + 1) > x)
+ return i;
+ return sqrt(x, i + 1);
+    }
+ public static void main(String[] args) {
+int x = 8;
+ System.out.println(sqrt(x, 0));
+    }
+}
