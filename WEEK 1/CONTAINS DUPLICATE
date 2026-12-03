@@ -1,0 +1,23 @@
+public class ContainsDuplicate {
+
+    static boolean containsDuplicate(int[] arr, int index) {
+        if (index >= arr.length)
+            return false;
+
+        for (int i = index + 1; i < arr.length; i++) {
+            if (arr[index] == arr[i])
+                return true;
+        }
+
+        return containsDuplicate(arr, index + 1);
+    }
+
+    public static void main(String[] args) {
+        int[] arr = {1, 2, 3, 4, 2};
+
+        if (containsDuplicate(arr, 0))
+            System.out.println("Duplicate Found");
+        else
+            System.out.println("No Duplicate");
+    }
+}
