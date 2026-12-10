@@ -1,0 +1,27 @@
+import java.util.HashMap;
+import java.util.Map;
+
+class Solution {
+    public long countBadPairs(int[] nums) {
+        long n = nums.length;
+        // Total possible pairs (i, j) where i < j
+        long totalPairs = n * (n - 1) / 2;
+        long goodPairs = 0;
+
+        // Store the frequency of (nums[i] - i)
+        Map<Integer, Integer> diffCounts = new HashMap<>();
+
+        for (int i = 0; i < n; i++) {
+            int diff = nums[i] - i;
+            int count = diffCounts.getOrDefault(diff, 0);
+
+            // Every previous index with the same (nums[i] - i) forms a good pair
+            goodPairs += count;
+
+            // Update frequency for the current difference
+            diffCounts.put(diff, count + 1);
+        }
+
+        return totalPairs - goodPairs;
+    }
+}
