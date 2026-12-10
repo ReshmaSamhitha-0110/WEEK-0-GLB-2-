@@ -1,0 +1,15 @@
+class ClimbingStairs{
+public int climbStairs(int n){
+if (n <= 2) {
+ return n;
+ }
+ int twoStepsBefore = 1; // Ways to reach step 1
+int oneStepBefore = 2;  // Ways to reach step 2
+ for (int i = 3; i <= n; i++) {
+ int currentWays = oneStepBefore + twoStepsBefore;
+twoStepsBefore = oneStepBefore;
+oneStepBefore = currentWays;
+ }
+ return oneStepBefore;
+}
+}
